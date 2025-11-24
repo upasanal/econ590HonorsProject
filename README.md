@@ -86,7 +86,7 @@ def value_function_iteration(beta=beta, tol=1e-6, max_iter=500):
 
 ## Stage 2: Adding Stochastic Productivity
 
-Stage 2 expands the model by introducing a stochastic process for productivity in Country 1. The productivity $A^1 $ moves:
+Stage 2 expands the model by introducing a stochastic process for productivity in Country 1. The productivity $A^1$ moves:
 
 
 - **0.7** = low productivity (Country 1 is temporarily weak)
@@ -96,16 +96,9 @@ Stage 2 expands the model by introducing a stochastic process for productivity i
 The transition matrix dictates probabilities of moving productivities.
 
 The Bellman equation now includes expectation:
-$$
-V(A_t^1, L_t^1)
-=
-\max_{L_{t+1}^1}
-\Big[
-u(C_t)
-+
-\beta\,E\big[\,V(A_{t+1}^1, L_{t+1}^1)\,\big]
-\Big].
-$$
+
+$$ V(A_t^1, L_t^1) = \max_{L_{t+1}^1} \Big[ u(C_t) + \beta\,E\!\big[\,V(A_{t+1}^1, L_{t+1}^1)\,\big] \Big] $$
+
 
 
 
@@ -120,7 +113,7 @@ def value_function_iteration_stochastic(beta=beta, tol=1e-6, max_iter=500):
 
 This function implements the bellman equation discussed above. It:
 
-- Builds three value functions — one for each productivity state
+- Builds three value functions, one for each productivity state
 - For each state and labor level, it tries every possible next-period labor choice
 - Computes consumption, utility, and the expected continuation value using the transition matrix
 - Updates the value function until convergence
@@ -141,19 +134,15 @@ After solving the dynamic programming problem in Stage 2 and obtaining optimal p
 ### Migration Rate
 
 The migration flow into Country 1 is defined as:
-$$
-I_t = L_{t+1} - L_t.
-$$
+$$I_t = L_{t+1} - L_t$$
 
-in the code as 
+, in the code as 
 ~~~
 migration_change = L_sim[1:] - L_sim[:-1]
 ~~~
 and the **relative migration rate** is:
 
-$$
-\text{Migration Rate}_t = \frac{I_t}{L_t}.
-$$
+$$\text{Migration Rate}_t = \frac{I_t}{L_t}.$$
 
 in the code as 
 ~~~
@@ -163,15 +152,10 @@ migration_rate = migration_change / L_sim[:-1]
 ### Output Growth
 
 Total output is: 
-$$
-Y_t = Y_t^1 + Y_t^2,
-$$
+$$Y_t = Y_t^1 + Y_t^2,$$
 
 with country-level production given by 
-$$
-Y_t^1 = A_t^1 (L_t^1)^{\alpha} + 0.01, \quad
-Y_t^2 = A_t^2 (L_t^2)^{\alpha} + 0.01
-$$
+$$Y_t^1 = A_t^1 (L_t^1)^{\alpha} + 0.01, \quad Y_t^2 = A_t^2 (L_t^2)^{\alpha} + 0.01$$
 
 with code:
 ~~~
@@ -187,9 +171,7 @@ Y_total = Y1 + Y2
 
 Output growth rate is then:
 
-$$
-g_t = \frac{Y_t}{Y_{t-1}} 
-$$
+$$g_t = \frac{Y_t}{Y_{t-1}}$$
 
 in the code as 
 ~~~
@@ -212,7 +194,7 @@ In the simulation, the correlation is slightly negative.
 
 ### Interpretation
 
-Migration responds immediately to productivity shocks (when uncertainty is highest), while output responds one period later after labor reallocation takes effect. This one-period phase shift produces a small negative correlation even though the series look visually similar.
+Migration responds immediately to productivity shocks (when uncertainty is highest), while output responds one period later after labor reallocation takes effect. This one-period phase shift produces a small negative correlation even though the series looks visually similar.
 
 
 ## How Everything Fits Together
