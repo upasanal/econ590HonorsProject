@@ -136,7 +136,7 @@ After solving the dynamic programming problem in Stage 2 and obtaining optimal p
 The migration flow into Country 1 is defined as:
 $$I_t = L_{t+1} - L_t$$
 
-, in the code as 
+which is in the code as 
 ~~~
 migration_change = L_sim[1:] - L_sim[:-1]
 ~~~
@@ -144,7 +144,7 @@ and the **relative migration rate** is:
 
 $$\text{Migration Rate}_t = \frac{I_t}{L_t}.$$
 
-in the code as 
+which is in the code as 
 ~~~
 migration_rate = migration_change / L_sim[:-1]
 ~~~
@@ -199,7 +199,7 @@ Migration responds immediately to productivity shocks (when uncertainty is highe
 
 ## How Everything Fits Together
 
-The full project is structured around the dynamic programming tools developed in ECON 590. Each stage adds a layer of realism, with
+The full project is structured around the dynamic programming tools developed in ECON 590. Each stage adds a layer, with:
 
 1. Stage 1: Defines the basic economic environment and solves the deterministic Bellman equation
 2. Stage 2: Introduces uncertainty in productivity and solves a stochastic Bellman equation with expectations
