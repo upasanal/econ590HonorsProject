@@ -56,11 +56,8 @@ This computes the migration cost.
 After defining the economic environment and the functions above, Stage 1 constructs the Bellman equation over a grid of possible labor shares. For each grid point, the planner chooses next period’s labor to maximize:
 
 $$
-V(L_t^1) =
-\max_{L_{t+1}^1} 
-\Big[
-U(C_t) + \beta V(L_{t+1}^1)
-\Big]
+V(L_t^1) = \max_{L_{t+1}^1} 
+\Big[U(C_t) + \beta V(L_{t+1}^1)\Big]
 $$
 
 The alligning code for 
