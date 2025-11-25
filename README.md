@@ -14,9 +14,9 @@ This project builds and solves a dynamic two-country model where a social planne
 
 The full project uses tools introduced in earlier ECON 590 notebooks, including:
 
-* Bellman equation 
+* Bellman equation
 * Value function iteration on grids
-* Interpolation 
+* Interpolation
 * Simulation over time
 
 This README explains what each part of the code does, the main functions implemented, and how they fit together to produce the final results.
@@ -67,7 +67,6 @@ The alligning code for
 
 ~~~
 def value_function_iteration(beta=beta, tol=1e-6, max_iter=500):
-
 ~~~
 
 * Loops over all values of $L_t$
@@ -154,6 +153,11 @@ migration_rate = migration_change / L_sim[:-1]
 Total output is: 
 $$Y_t = Y_t^1 + Y_t^2,$$
 
+in the code as 
+~~~
+Y_total = Y1 + Y2
+~~~
+
 with country-level production given by 
 $$Y_t^1 = A_t^1 (L_t^1)^{\alpha} + 0.01, \quad Y_t^2 = A_t^2 (L_t^2)^{\alpha} + 0.01$$
 
@@ -161,12 +165,6 @@ with code:
 ~~~
 Y1 = A1_grid[A_sim] * (L1 ** alpha) + 0.01
 Y2 = A2 * (L2 ** alpha) + 0.01
-~~~
-
-
-in the code as 
-~~~
-Y_total = Y1 + Y2
 ~~~
 
 Output growth rate is then:
