@@ -93,7 +93,7 @@ The transition matrix dictates probabilities of moving productivities.
 
 The Bellman equation now includes expectation:
 
-$$ V(A_t^1, L_t^1) = \max_{L_{t+1}^1} \Big[ u(C_t) + \beta\,E\!\big[\,V(A_{t+1}^1, L_{t+1}^1)\,\big] \Big] $$
+$$ V(A_t^1, L_t^1) = \max_{L_{t+1}^1} \Big[ u(C_t) + \beta E\big[V(A_{t+1}^1, L_{t+1}^1)\\big] \Big] $$
 
 
 
